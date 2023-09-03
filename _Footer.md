@@ -1,0 +1,1 @@
+Copyright© 2020-2023 TheRealOne78 - Licensed under GNU GPL V3+
