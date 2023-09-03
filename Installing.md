@@ -97,7 +97,7 @@ root# nginx -s reload
 
 Edit your HTTP Daemon configuration and add the corresponding error documents.
 
-If you have made your own HTTP Daemon, for example a python HTTP server, then make sure your client handles the error response status codes with the right error documents. For example, your server needs to send the error '404 - Not Found', make sure it also sends the contents of the 404 error document in the response body:
+If you have made your own HTTP Daemon, for example a python HTTP server, make sure your client handles the error response status codes with the right error documents. For example, your server needs to send the error '404 - Not Found', make sure it also sends the contents of the 404 error document in the response body:
 
 ```
 HTTP/1.1 404 Not Found
