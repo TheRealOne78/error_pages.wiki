@@ -153,7 +153,7 @@ If you configured your error pages project directory to be treated sepparately, 
 
 Finally, the default state of the error documents is that all paths starts with "this directory". That's erronous because if the client accessed 'example.com/foo/bar.html', it would count the resources files as 'example.com/foo/bar.html/path/to/resource', which is incorrect.
 
-1. Open all files from '/documents/' and replace all './' with the path that will be considered when loading the resources. You might want to consider looking at ["Use Vim editor to edit the error documents"](#use-vim-editor-to-edit-the-error-documents) instead.
+1. Open all files from '/documents/' and replace all './' with the path that will be considered when loading the resources. You might want to consider looking at "[Use Vim editor to edit the error documents](#use-vim-editor-to-edit-the-error-documents)" instead.
 ```bash
 # Example
 Find all './', replace with '/errors/'
