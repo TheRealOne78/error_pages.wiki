@@ -153,4 +153,34 @@ If you configured your error pages project directory to be treated sepparately, 
 
 Finally, the default state of the error documents is that all paths starts with "this directory". That's erronous because if the client accessed 'example.com/foo/bar.html', it would count the resources files as 'example.com/foo/bar.html/path/to/resource', which is incorrect.
 
-1. Open all files from '/documents/' and replace all '
+1. Open all files from '/documents/' and replace all './' with the path that will be considered when loading the resources. You might want to consider looking at ["Use Vim editor to edit the error documents"](#use-vim-editor-to-edit-the-error-documents) instead.
+```bash
+# Example
+Find all './', replace with '/errors/'
+```
+2. Edit 'script/404.js' and replace the default value from the 'err_res_url' variable with the path that will be considered when loading the resources.
+```bash
+# 404.js - Example
+#const err_res_url = "../";
+const err_res_url = "/errors/";
+```
+
+#### Use Vim editor to edit the error documents
+
+Editing all the files is a really tedious task. The vim commands below will help you finish the task faster by using macros. Note that `vim` or `nvim` needs to be installed in your system, and this will only work in POSIX compliant shells.
+
+1. Open up a terminal and run the following in your shell:
+```bash
+cd '/path/to/error_pages/documents'
+vim *.htm ../index.html
+```
+2. Make sure you are in normal mode. Hit `esc` (Escape) if otherwise.
+3. Type `qq` (double 'q')
+4. Type `:%s[\./[<path_that_will_be_considered_when_loading_the_resources>[g`. Escape any backslash ('\\') from the path with another backslash, like this: `\\`
+5. Hit `<Enter>` (`<Return>`)
+6. Type `:w` and hit `<Enter>`
+7. Type `:n` and hit `<Enter>`
+8. Hit `q` once
+9. Type `42@q`
+10. Wait. This might take about 1-5 minutes.
+11. After vim finished, type `:q` and hit `<Enter>` to quit.
