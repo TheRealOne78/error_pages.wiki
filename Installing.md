@@ -174,7 +174,7 @@ Editing all the files is a really tedious task. The vim commands below will help
 cd '/path/to/error_pages/documents'
 vim *.htm ../index.html
 ```
-2. Make sure you are in normal mode. Hit `esc` (Escape) if otherwise.
+2. Make sure you are in normal mode. Otherwise hit `esc` (Escape).
 3. Type `qq` (double 'q')
 4. Type `:%s[\./[<path_that_will_be_considered_when_loading_the_resources>[g`. Escape any backslash ('\\') from the path with another backslash, like this: `\\`
 5. Hit `<Enter>` (`<Return>`)
